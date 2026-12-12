@@ -1,0 +1,20 @@
+# Build context hygiene
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Artefak lokal / hasil ingest (dibangun ulang di container)
+index/
+eval/results/
+data/legacy_v0/
+
+# Rahasia
+.env
+
+# Audit log runtime
+logs/

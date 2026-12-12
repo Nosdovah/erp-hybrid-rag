@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+index/
+eval/results/*.tmp
+.pytest_cache/
+.DS_Store
+
+# Dataset iterasi lama (arsip lokal, tidak ikut repo)
+data/legacy_v0/
+
+# Audit log runtime
+logs/

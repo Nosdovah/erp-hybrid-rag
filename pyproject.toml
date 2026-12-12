@@ -1,0 +1,39 @@
+[project]
+name = "erp-hybrid-rag"
+version = "1.0.0"
+description = "Sistem RAG hibrida untuk katalog SKU, SOP gudang, dan audit ERP"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.118",
+  "uvicorn[standard]>=0.37",
+  "pydantic>=2.11",
+  "pydantic-settings>=2.11",
+  "numpy>=2.0",
+  "rank-bm25>=0.2.2",
+  "openai>=2.0",
+  "pinecone>=6.0",
+  "streamlit>=1.40",
+  "pandas>=2.2",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.3", "httpx>=0.28"]
+rerank = ["sentence-transformers>=5.0", "cohere>=5.0"]
+eval = ["ragas>=0.2", "datasets>=3.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src", "src.api", "src.ingestion", "src.retrieval", "src.generation", "src.ui"]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "Q01",
+    "category": "sku_lookup",
+    "question": "Sebutkan spesifikasi teknis lengkap SKU-ELC-8849-B.",
+    "ground_truth": "SKU-ELC-8849-B adalah Modul PLC Digital Input 16 Kanal kategori Elektronika Industri. Spesifikasi: tegangan 24 VDC, input 16 kanal sink/source, isolasi 1500 VAC, protokol Profinet, suhu operasi -20 s.d. 60 C, sertifikasi CE, kode HS 8537.10.99. Satuan PCS, lokasi rak WH-JKT-01-A-02-01, status Aktif.",
+    "expected_sku_or_pasal": "SKU-ELC-8849-B"
+  },
+  {
+    "id": "Q02",
+    "category": "sku_lookup",
+    "question": "Apa perbedaan antara SKU-ELC-8849-B dan SKU-ELC-8849-C?",
+    "ground_truth": "SKU-ELC-8849-B adalah Modul PLC Digital Input 16 Kanal dengan input 16 kanal sink/source, sedangkan SKU-ELC-8849-C adalah Modul PLC Digital Output 16 Kanal dengan output 16 kanal transistor 0.5 A. Keduanya bertegangan 24 VDC, isolasi 1500 VAC, protokol Profinet, dan disimpan di rak WH-JKT-01-A-02-01.",
+    "expected_sku_or_pasal": ["SKU-ELC-8849-B", "SKU-ELC-8849-C"]
+  },
+  {
+    "id": "Q03",
+    "category": "sku_lookup",
+    "question": "SKU bearing mana yang memiliki bore 30 mm dan berapa beban dinamisnya?",
+    "ground_truth": "SKU-MCH-1025-A adalah Bearing Bola Deep Groove 6206-2RS dengan bore 30 mm, diameter luar 62 mm, lebar 16 mm, seal 2RS, dan beban dinamis 19.5 kN. Barang disimpan di rak WH-JKT-01-B-01-04.",
+    "expected_sku_or_pasal": "SKU-MCH-1025-A"
+  },
+  {
+    "id": "Q04",
+    "category": "sku_lookup",
+    "question": "Apakah SKU-ELC-7720-B masih berstatus aktif?",
+    "ground_truth": "Tidak. SKU-ELC-7720-B (Trafo Kontrol 500 VA) berstatus Tidak Aktif pada katalog SKU. Spesifikasinya: kapasitas 500 VA, primer 380/220 VAC, sekunder 220/110 VAC, kelas isolasi F, proteksi IP20, tersimpan di rak WH-JKT-01-A-05-03.",
+    "expected_sku_or_pasal": "SKU-ELC-7720-B"
+  },
+  {
+    "id": "Q05",
+    "category": "sku_lookup",
+    "question": "Berapa satuan dan di rak mana SKU-KLT-1275-A disimpan?",
+    "ground_truth": "SKU-KLT-1275-A (Kabel NYY 4x6 mm2) memiliki satuan ROLL dan disimpan di rak WH-JKT-01-D-01-01. Panjang per roll 100 m, rating 0.6/1 kV, standar SNI, status Aktif.",
+    "expected_sku_or_pasal": "SKU-KLT-1275-A"
+  },
+  {
+    "id": "Q06",
+    "category": "sku_lookup",
+    "question": "Berapa daya dan efikasi lampu LED high bay yang tercatat di katalog?",
+    "ground_truth": "Lampu LED High Bay tercatat sebagai SKU-KLT-4418-C dengan daya 150 W, lumen 19000 lm, dan efikasi 127 lm/W. Proteksi IP65, CRI 80, umur 50000 jam, satuan PCS, lokasi rak WH-MDN-01-H-01-01.",
+    "expected_sku_or_pasal": "SKU-KLT-4418-C"
+  },
+  {
+    "id": "Q07",
+    "category": "sku_lookup",
+    "question": "SKU gearbox dengan rasio 1:15 menghasilkan torsi output berapa dan berada di rak mana?",
+    "ground_truth": "SKU-MCH-2140-B (Gearbox Helical Rasio 1:15) menghasilkan torsi output 320 Nm dengan daya input 1.5 kW, flange B5, pelumasan sintetik ISO VG220. Barang disimpan di rak WH-JKT-01-B-02-02 dengan satuan UNIT.",
+    "expected_sku_or_pasal": "SKU-MCH-2140-B"
+  },
+  {
+    "id": "Q08",
+    "category": "sop_gudang",
+    "question": "Berapa toleransi selisih kuantitas yang diizinkan saat penerimaan barang dari supplier?",
+    "ground_truth": "Menurut SOP-WH-001, toleransi selisih kuantitas penerimaan adalah 2% dari kuantitas pada Surat Jalan. Selisih 2% atau kurang dicatat pada DR-01 dan GRN diposting sesuai kuantitas fisik. Selisih di atas 2% wajib dieskalasi ke QA Incoming dan Finance sebelum GRN diposting dengan batas penyelesaian 1x24 jam.",
+    "expected_sku_or_pasal": "SOP-WH-001"
+  },
+  {
+    "id": "Q09",
+    "category": "sop_gudang",
+    "question": "Berapa batas waktu pengajuan retur untuk kerusakan tersembunyi?",
+    "ground_truth": "Menurut SOP-WH-002, kerusakan tersembunyi wajib diajukan maksimal 7 hari kalender sejak GRN diposting. Batas ini berbeda dari kerusakan terlihat yang hanya 2x24 jam sejak serah terima dan salah kirim yang maksimal 5 hari kerja.",
+    "expected_sku_or_pasal": "SOP-WH-002"
+  },
+  {
+    "id": "Q10",
+    "category": "sop_gudang",
+    "question": "Berapa lama barang boleh disimpan di zona karantina dan apakah bisa diperpanjang?",
+    "ground_truth": "Berdasarkan SOP-WH-002, barang di Zona Karantina maksimal disimpan 14 hari kalender sejak tanggal masuk. Perpanjangan dapat diberikan satu kali selama 7 hari kalender dengan persetujuan Kepala Gudang dan QA Incoming, sehingga total maksimum 21 hari kalender. Setelah itu barang wajib masuk proses disposisi.",
+    "expected_sku_or_pasal": "SOP-WH-002"
+  },
+  {
+    "id": "Q11",
+    "category": "sop_gudang",
+    "question": "Kapan batas waktu posting GRN setelah pemeriksaan fisik selesai?",
+    "ground_truth": "SOP-WH-001 menetapkan GRN diposting paling lambat 4 jam kerja setelah pemeriksaan fisik selesai. GRN wajib memuat nomor PO, nomor Surat Jalan, nomor batch, tanggal kedaluwarsa bila ada, dan lokasi rak tujuan.",
+    "expected_sku_or_pasal": "SOP-WH-001"
+  },
+  {
+    "id": "Q12",
+    "category": "sop_gudang",
+    "question": "Metode inspeksi apa yang digunakan untuk lot penerimaan lebih dari 150 pcs?",
+    "ground_truth": "Untuk lot lebih dari 150 pcs, SOP-WH-001 mewajibkan sampling AQL 2.5 dengan general inspection level II sesuai ISO 2859-1. Lot 150 pcs atau kurang diperiksa 100%, dan cacat kritis memiliki toleransi nol.",
+    "expected_sku_or_pasal": "SOP-WH-001"
+  },
+  {
+    "id": "Q13",
+    "category": "sop_gudang",
+    "question": "Apa tindakan yang benar jika segel kemasan ditemukan rusak saat penerimaan?",
+    "ground_truth": "Segel rusak termasuk kerusakan terlihat. Barang tidak boleh langsung di-GRN: temuan dicatat pada FIT-01 dengan foto minimal 3 sisi, barang dipindahkan ke Zona Karantina dengan status QC-HOLD sesuai SOP-WH-002, dan pengajuan retur dilakukan maksimal 2x24 jam sejak serah terima.",
+    "expected_sku_or_pasal": ["SOP-WH-001", "SOP-WH-002"]
+  },
+  {
+    "id": "Q14",
+    "category": "sop_gudang",
+    "question": "Berapa batas waktu putaway setelah GRN diposting?",
+    "ground_truth": "SOP-WH-001 menetapkan putaway dilakukan paling lambat 1 hari kerja atau 24 jam setelah GRN diposting. Jika rak tujuan penuh, barang ditempatkan pada rak transit dan Kepala Gudang memperbarui lokasi pada ERP pada hari yang sama.",
+    "expected_sku_or_pasal": "SOP-WH-001"
+  },
+  {
+    "id": "Q15",
+    "category": "audit_pajak",
+    "question": "Berapa lama batas waktu pengkreditan pajak masukan menurut Pasal 12 Ayat 3?",
+    "ground_truth": "Menurut REG-PJK-2026 Pasal 12 Ayat 3, pajak masukan dapat dikreditkan paling lama 3 bulan setelah berakhirnya masa pajak yang bersangkutan. e-Faktur wajib diunggah dan di-approve maksimal 3 hari kerja setelah invoice dan GRN diterima lengkap. Jika melewati 3 bulan, pajak masukan tidak dapat dikreditkan dan dibebankan sebagai biaya.",
+    "expected_sku_or_pasal": "Pasal 12 Ayat 3"
+  },
+  {
+    "id": "Q16",
+    "category": "audit_pajak",
+    "question": "Berapa toleransi selisih stock opname yang diizinkan menurut Pasal 18 Ayat 1?",
+    "ground_truth": "Pasal 18 Ayat 1 REG-PJK-2026 menetapkan toleransi selisih stock opname maksimal 0.5% dari nilai persediaan per gudang per periode opname, dengan batas maksimum Rp 10.000.000 per gudang per periode, mana yang lebih rendah. Selisih di atas toleransi wajib dituangkan dalam berita acara, diinvestigasi maksimal 5 hari kerja, dan dilaporkan ke Komite Audit.",
+    "expected_sku_or_pasal": "Pasal 18 Ayat 1"
+  },
+  {
+    "id": "Q17",
+    "category": "audit_pajak",
+    "question": "Siapa yang berwenang menyetujui penghapusan barang dengan nilai buku Rp 180.000.000?",
+    "ground_truth": "Berdasarkan matriks otorisasi Pasal 22 Ayat 1 REG-PJK-2026, penghapusan barang bernilai di atas Rp 25.000.000 sampai dengan Rp 250.000.000 memerlukan persetujuan Direktur Operasional. Penghapusan juga wajib dilengkapi berita acara, foto sebelum dan sesudah pemusnahan, serta perhitungan nilai buku sesuai Pasal 22 Ayat 2.",
+    "expected_sku_or_pasal": "Pasal 22 Ayat 1"
+  },
+  {
+    "id": "Q18",
+    "category": "audit_pajak",
+    "question": "Berapa lama dokumen fiskal dan berita acara stock opname wajib disimpan?",
+    "ground_truth": "Pasal 25 Ayat 1 REG-PJK-2026 mewajibkan dokumen fiskal dan dokumen audit, termasuk faktur pajak, PO, GRN, berita acara stock opname, dan berita acara penghapusan barang, disimpan minimal 10 tahun. Dokumen operasional non-fiskal seperti formulir inspeksi disimpan minimal 5 tahun sesuai SOP-WH-001.",
+    "expected_sku_or_pasal": "Pasal 25 Ayat 1"
+  },
+  {
+    "id": "Q19",
+    "category": "negative_unanswerable",
+    "question": "Berapa harga jual SKU-ELC-8849-B di marketplace saat ini?",
+    "ground_truth": "Informasi harga jual marketplace tidak tersedia dalam korpus. Katalog SKU hanya memuat kode, nama barang, kategori, spesifikasi teknis, satuan, lokasi rak, dan status aktif; SOP serta regulasi tidak memuat data harga jual. Sistem harus menolak menjawab dan menyatakan informasi tidak ditemukan dalam sumber.",
+    "expected_sku_or_pasal": null
+  },
+  {
+    "id": "Q20",
+    "category": "negative_unanswerable",
+    "question": "Siapa supplier dan berapa nomor PO terakhir untuk SKU-MCH-2140-B?",
+    "ground_truth": "Informasi supplier dan nomor PO tidak tersedia dalam korpus. Katalog SKU tidak memuat data supplier maupun nomor PO, sedangkan SOP-WH-001 dan REG-PJK-2026 hanya mengatur prosedur serta kewajiban dokumen, bukan data transaksi per SKU. Sistem harus menolak menjawab dan menyatakan informasi tidak ditemukan dalam sumber.",
+    "expected_sku_or_pasal": null
+  }
+]

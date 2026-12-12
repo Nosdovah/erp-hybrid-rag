@@ -1,0 +1,64 @@
+# =============================================================================
+# erp-hybrid-rag — stack demo
+#   api : FastAPI  -> http://localhost:8000/docs
+#   ui  : Streamlit -> http://localhost:8501
+# Nilai diambil dari .env (dibuat dari .env.example). Default aman untuk lokal.
+# =============================================================================
+name: erp-hybrid-rag
+
+services:
+  api:
+    build: .
+    image: erp-hybrid-rag:1.0.0
+    container_name: erp-rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: erp-hybrid-rag
+      ENVIRONMENT: ${ENVIRONMENT:-local}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4.1-mini}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      PINECONE_API_KEY: ${PINECONE_API_KEY:-}
+      PINECONE_INDEX_NAME: ${PINECONE_INDEX_NAME:-erp-hybrid-rag}
+      PINECONE_ENVIRONMENT: ${PINECONE_ENVIRONMENT:-us-east-1}
+      RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-base}
+      RRF_K: ${RRF_K:-60}
+      TOP_K_RETRIEVAL: ${TOP_K_RETRIEVAL:-20}
+      TOP_K_RERANK: ${TOP_K_RERANK:-6}
+    volumes:
+      - rag_index:/app/index
+      - ./eval/results:/app/eval/results
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 25s
+      retries: 3
+    restart: unless-stopped
+
+  ui:
+    build: .
+    image: erp-hybrid-rag:1.0.0
+    container_name: erp-rag-ui
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE_URL: http://api:8000/api/v1
+      STREAMLIT_SERVER_PORT: "8501"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    command:
+      - streamlit
+      - run
+      - src/ui/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    restart: unless-stopped
+
+volumes:
+  rag_index:

@@ -1,0 +1,47 @@
+# =============================================================================
+# erp-hybrid-rag — dependensi runtime, ingestion, evaluasi, dan pengujian
+# Target runtime: Python 3.11
+# =============================================================================
+
+# --- API & validasi skema -----------------------------------------------------
+fastapi==0.118.0
+uvicorn[standard]==0.37.0
+pydantic==2.11.9
+pydantic-settings==2.11.0
+python-dotenv==1.1.1
+
+# --- Vector store & sparse retrieval ------------------------------------------
+pinecone==7.3.0
+rank-bm25==0.2.2
+numpy==2.3.3
+
+# --- Embedding & cross-encoder reranker ---------------------------------------
+# sentence-transformers menarik torch. Pada image produksi gunakan varian CPU
+# (lihat Dockerfile) agar ukuran image tetap wajar.
+sentence-transformers==5.1.0
+
+# --- LLM & grounded generation ------------------------------------------------
+# openai 1.x dipilih agar satu set dependensi dengan stack RAGAS/LangChain di bawah.
+openai==1.109.1
+
+# --- Evaluasi otomatis (RAGAS) ------------------------------------------------
+# RAGAS 0.2.x masih mengimpor `langchain_community.chat_models.vertexai`, yang
+# dihapus pada langchain-community 0.4. Empat pin di bawah menjaga kombinasi
+# yang sudah diverifikasi `python eval/run_ragas_benchmark.py --engine native`.
+ragas==0.2.14
+datasets==5.2.0
+langchain==0.3.28
+langchain-community==0.3.31
+langchain-core==0.3.79
+langchain-openai==0.2.14
+
+# --- Antarmuka demo -----------------------------------------------------------
+streamlit==1.50.0
+pandas==2.3.3
+
+# --- Parser dokumen PDF -------------------------------------------------------
+pypdf==6.1.1
+
+# --- Pengujian ----------------------------------------------------------------
+pytest==8.4.2
+httpx==0.28.1

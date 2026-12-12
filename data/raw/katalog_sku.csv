@@ -1,0 +1,41 @@
+sku_code,nama_barang,kategori,spesifikasi_teknis,satuan,lokasi_rak,status_aktif
+SKU-ELC-8849-B,Modul PLC Digital Input 16 Kanal,Elektronika Industri,Tegangan: 24 VDC; Input: 16 kanal sink/source; Isolasi: 1500 VAC; Protokol: Profinet; Suhu operasi: -20 s.d. 60 C; Sertifikasi: CE; Kode HS: 8537.10.99,PCS,WH-JKT-01-A-02-01,Aktif
+SKU-ELC-8849-C,Modul PLC Digital Output 16 Kanal,Elektronika Industri,Tegangan: 24 VDC; Output: 16 kanal transistor 0.5 A; Isolasi: 1500 VAC; Protokol: Profinet; Suhu operasi: -20 s.d. 60 C; Sertifikasi: CE; Kode HS: 8537.10.99,PCS,WH-JKT-01-A-02-01,Aktif
+SKU-ELC-1027-A,Power Supply DIN Rail 24V 10A,Elektronika Industri,Input: 100-240 VAC; Output: 24 VDC 10 A; Efisiensi: 91%; Proteksi: OCP/OVP/SCP; Lebar: 60 mm; Sertifikasi: CE dan UL508,PCS,WH-JKT-01-A-03-02,Aktif
+SKU-ELC-3355-B,Panel HMI 7 Inci,Elektronika Industri,Layar: TFT 7 inci 800x480 piksel; Antarmuka: Ethernet/RS-485/USB; Proteksi depan: IP65; Catu: 24 VDC; Memori: 512 MB,UNIT,WH-JKT-01-A-03-01,Aktif
+SKU-ELC-4410-A,Kontaktor Magnet 3 Fasa 25A,Elektronika Industri,Rating: 25 A pada 690 VAC; Kumparan: 220 VAC; Kategori: AC-3; Kontak bantu: 1 NO + 1 NC; Standar: IEC 60947,PCS,WH-JKT-01-A-04-02,Aktif
+SKU-ELC-5521-A,Inverter VFD 5.5 kW,Elektronika Industri,Daya: 5.5 kW; Input: 3 fase 380 VAC; Rentang output: 0-400 Hz; Proteksi: IP20; Komunikasi: Modbus RTU,UNIT,WH-JKT-01-A-04-01,Aktif
+SKU-ELC-6612-D,Sensor Proximity Induktif M18,Elektronika Industri,Jarak sensing: 8 mm; Tegangan: 10-30 VDC; Output: PNP NO; Proteksi: IP67; Panjang kabel: 2 m,PCS,WH-SBY-01-C-01-04,Aktif
+SKU-ELC-7720-B,Trafo Kontrol 500 VA,Elektronika Industri,Kapasitas: 500 VA; Primer: 380/220 VAC; Sekunder: 220/110 VAC; Kelas isolasi: F; Proteksi: IP20,UNIT,WH-JKT-01-A-05-03,Tidak Aktif
+SKU-MCH-1024-A,Bearing Bola Deep Groove 6205-2RS,Mekanikal,Bore: 25 mm; Diameter luar: 52 mm; Lebar: 15 mm; Seal: 2RS; Beban dinamis: 14 kN; Material: baja krom,PCS,WH-JKT-01-B-01-03,Aktif
+SKU-MCH-1025-A,Bearing Bola Deep Groove 6206-2RS,Mekanikal,Bore: 30 mm; Diameter luar: 62 mm; Lebar: 16 mm; Seal: 2RS; Beban dinamis: 19.5 kN; Material: baja krom,PCS,WH-JKT-01-B-01-04,Aktif
+SKU-MCH-2140-B,Gearbox Helical Rasio 1:15,Mekanikal,Rasio: 1:15; Torsi output: 320 Nm; Daya input: 1.5 kW; Flange: B5; Pelumasan: sintetik ISO VG220,UNIT,WH-JKT-01-B-02-02,Aktif
+SKU-MCH-3301-C,Pompa Sentrifugal 3 Inci,Mekanikal,Kapasitas: 30 m3/jam; Head: 32 m; Motor: 5.5 kW; Material impeler: SS304; Seal: mechanical,UNIT,WH-SBY-01-D-02-01,Aktif
+SKU-MCH-4415-A,Valve Bola Stainless 2 Inci,Mekanikal,Ukuran: 2 inci; Tekanan: PN16; Material: SS316; Koneksi: flange; Aktuator: manual lever,PCS,WH-SBY-01-D-01-03,Aktif
+SKU-MCH-5520-A,V-Belt Tipe B-68,Mekanikal,Tipe: B; Panjang: 68 inci; Material: karet EPDM; Suhu kerja: -30 s.d. 80 C; Standar: ISO 4184,PCS,WH-MDN-01-E-01-02,Aktif
+SKU-MCH-6633-B,Kopling Fleksibel Jaw 35,Mekanikal,Bore: 35 mm; Torsi nominal: 160 Nm; Spider: PU; Kecepatan maks: 3600 rpm; Material hub: aluminium,SET,WH-MDN-01-E-01-04,Tidak Aktif
+SKU-INS-1180-A,Pressure Transmitter 0-10 Bar,Instrumentasi,Range: 0-10 bar; Output: 4-20 mA; Akurasi: 0.5% FS; Koneksi proses: G1/2; Catu: 24 VDC; Proteksi: IP65,PCS,WH-JKT-01-C-02-01,Aktif
+SKU-INS-2245-B,Flow Meter Elektromagnetik DN50,Instrumentasi,Diameter: DN50; Range: 0.5-15 m3/jam; Output: 4-20 mA dan pulse; Liner: PTFE; Akurasi: 0.5%,UNIT,WH-JKT-01-C-02-02,Aktif
+SKU-INS-3360-A,Termokopel Tipe K 300 mm,Instrumentasi,Tipe: K; Panjang probe: 300 mm; Range: 0-1200 C; Koneksi: 1/2 NPT; Selubung: Inconel 600,PCS,WH-JKT-01-C-03-01,Aktif
+SKU-INS-4412-C,Level Sensor Radar 6 m,Instrumentasi,Range: 0-6 m; Output: 4-20 mA/HART; Frekuensi: 26 GHz; Akurasi: +/-3 mm; Proteksi: IP67,UNIT,WH-SBY-01-F-01-02,Aktif
+SKU-INS-5530-A,Pressure Gauge 0-16 Bar,Instrumentasi,Range: 0-16 bar; Dial: 100 mm; Koneksi: 1/2 NPT; Akurasi: 1.6% FS; Case: SS304; Isi gliserin,PCS,WH-SBY-01-F-01-05,Aktif
+SKU-INS-6644-B,pH Meter Industri,Instrumentasi,Range: 0-14 pH; Akurasi: +/-0.01 pH; Output: 4-20 mA; Kompensasi suhu: Pt1000; Proteksi: IP65,SET,WH-JKT-01-C-04-01,Tidak Aktif
+SKU-KLT-1275-A,Kabel NYY 4x6 mm2,Kelistrikan,Konduktor: tembaga; Penampang: 4x6 mm2; Isolasi: PVC; Rating: 0.6/1 kV; Panjang roll: 100 m; Standar: SNI,ROLL,WH-JKT-01-D-01-01,Aktif
+SKU-KLT-2388-B,MCB 3P 32A 6kA,Kelistrikan,Pole: 3; Arus: 32 A; Breaking capacity: 6 kA; Kurva: C; Tegangan: 400 VAC; Standar: IEC 60898,PCS,WH-JKT-01-D-01-03,Aktif
+SKU-KLT-3490-A,Panel Distribusi 24 Modul,Kelistrikan,Kapasitas: 24 modul; Material: plat 1.2 mm; Proteksi: IP54; Dimensi: 600x400x200 mm; Busbar: 100 A,UNIT,WH-SBY-01-G-02-01,Aktif
+SKU-KLT-4418-C,Lampu LED High Bay 150 W,Kelistrikan,Daya: 150 W; Lumen: 19000 lm; Efisiensi: 127 lm/W; Proteksi: IP65; CRI: 80; Umur: 50000 jam,PCS,WH-MDN-01-H-01-01,Aktif
+SKU-KLT-5522-B,Terminal Block 2.5 mm2,Kelistrikan,Penampang: 2.5 mm2; Arus: 24 A; Tegangan: 800 V; Mounting: DIN 35 mm; Material: PA66,BOX,WH-JKT-01-D-03-02,Aktif
+SKU-OTM-1105-A,Servo Motor 750 W,Otomasi,Daya: 750 W; Torsi: 2.39 Nm; Encoder: 17-bit absolut; Catu: 220 VAC; Proteksi: IP65,UNIT,WH-JKT-01-E-01-02,Aktif
+SKU-OTM-2214-B,Servo Drive 750 W EtherCAT,Otomasi,Daya: 750 W; Komunikasi: EtherCAT; Mode: position/velocity/torque; Input: 220 VAC 1 fase,UNIT,WH-JKT-01-E-01-03,Aktif
+SKU-OTM-3320-C,Silinder Pneumatik 32x100,Otomasi,Bore: 32 mm; Stroke: 100 mm; Tekanan kerja: 0.15-1.0 MPa; Mounting: basic; Port: G1/8,PCS,WH-SBY-01-H-01-02,Aktif
+SKU-OTM-4431-A,Solenoid Valve 5/2 Way 1/4 Inci,Otomasi,Port: 1/4 inci; Fungsi: 5/2; Tegangan: 24 VDC; Tekanan kerja: 0.15-0.8 MPa; Proteksi: IP65,PCS,WH-SBY-01-H-02-01,Aktif
+SKU-OTM-5540-B,Encoder Incremental 1024 PPR,Otomasi,Resolusi: 1024 PPR; Output: push-pull; Shaft: 6 mm; Catu: 5-30 VDC; Proteksi: IP65,PCS,WH-MDN-01-I-01-01,Aktif
+SKU-OTM-6652-A,Roller Conveyor 50x400 mm,Otomasi,Diameter: 50 mm; Panjang: 400 mm; Material: galvanis; Beban maks: 60 kg; Bearing: 6202,PCS,WH-MDN-01-I-02-03,Tidak Aktif
+SKU-PRK-1010-A,Kunci Torsi 1/2 Inci 40-200 Nm,Perkakas,Range: 40-200 Nm; Drive: 1/2 inci; Akurasi: +/-3%; Panjang: 465 mm; Sertifikat kalibrasi,PCS,WH-JKT-01-F-01-01,Aktif
+SKU-PRK-2120-B,Jangka Sorong Digital 150 mm,Perkakas,Range: 0-150 mm; Resolusi: 0.01 mm; Akurasi: +/-0.02 mm; Material: stainless steel; Proteksi: IP54,PCS,WH-JKT-01-F-01-02,Aktif
+SKU-PRK-3245-A,Tool Kit Mekanik 42 Pcs,Perkakas,Isi: 42 pcs; Material: CrV; Koper: blow mold; Garansi: 12 bulan,SET,WH-SBY-01-I-01-01,Aktif
+SKU-PRK-4360-C,Mesin Las Inverter 200 A,Perkakas,Arus: 20-200 A; Input: 220 VAC; Duty cycle: 60% pada 200 A; Elektroda: 1.6-4.0 mm; Proteksi: IP21S,UNIT,WH-MDN-01-J-01-02,Aktif
+SKU-BHP-1075-A,Filter Udara Kompresor,Bahan Habis Pakai,Tipe: cartridge; Dimensi: 120x180 mm; Efisiensi: 99.9% pada 5 mikron; Kompatibel: kompresor 7.5 kW,PCS,WH-JKT-01-G-01-01,Aktif
+SKU-BHP-2188-B,Grease Lithium EP2 16 kg,Bahan Habis Pakai,Kelas: NLGI 2; Base oil: mineral; Suhu kerja: -20 s.d. 120 C; Kemasan: 16 kg; Dropping point: 260 C,PAIL,WH-JKT-01-G-01-03,Aktif
+SKU-BHP-3290-A,Sarung Tangan Nitril Size L,Bahan Habis Pakai,Material: nitril; Ketebalan: 0.15 mm; Size: L; Panjang: 240 mm; Isi: 100 pcs per box; Standar: EN 374,BOX,WH-SBY-01-J-01-01,Aktif
+SKU-BHP-4305-C,Desiccant Silica Gel 1 kg,Bahan Habis Pakai,Material: silica gel; Kapasitas absorpsi: 30% berat; Kemasan: 1 kg; Indikator: biru-gel,PCS,WH-MDN-01-K-01-02,Aktif

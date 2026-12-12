@@ -1,0 +1,28 @@
+{
+  "built_at": "2026-12-12T10:11:26+00:00",
+  "chunks": 81,
+  "by_doc_type": {
+    "sku": 40,
+    "regulasi": 14,
+    "sop": 27
+  },
+  "dim": 1536,
+  "embedding": "local-hashing-1536d",
+  "vector_backend": "local-numpy",
+  "bm25_path": "/home/octarine/erp-hybrid-rag/data/bm25_index.pkl",
+  "duration_ms": 48.6,
+  "files": {
+    "katalog_sku.csv": "7064733f5a1ff125",
+    "regulasi_pajak_audit_erp.md": "dd762f9e27b65ff4",
+    "sop_gudang_penerimaan_retur.md": "9f505254d3e2d670"
+  },
+  "source_files": {
+    "katalog_sku.csv": "7064733f5a1ff125",
+    "regulasi_pajak_audit_erp.md": "dd762f9e27b65ff4",
+    "sop_gudang_penerimaan_retur.md": "9f505254d3e2d670"
+  },
+  "chunking": {
+    "max_chars": 900,
+    "overlap_chars": 80
+  }
+}
