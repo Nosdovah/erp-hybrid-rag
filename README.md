@@ -89,6 +89,9 @@ pada 12 Desember 2026 10.11 UTC dan tersimpan di `eval/benchmark_results.json`.
 | `refusal_accuracy` | 1,000 | **1,000** | **1,000** |
 | `latency_p95_ms` | 1,55 | **1,04** | 1,40 |
 
+Baris latensi memakai `summary.latency_p95_ms` dari
+`eval/benchmark_results.json`; `eval/benchmark_report.md` menampilkan p50.
+
 Interpretasi yang sah:
 
 - Hybrid retrieval memperbaiki semua metrik kualitas utama dibanding dense-only.
