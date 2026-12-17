@@ -1,12 +1,12 @@
 # Benchmark RAG — Baseline Dense-Only vs Hybrid + Reranker
 
-- **Dijalankan:** 2026-12-12T10:11:27+00:00
+- **Dijalankan:** 2026-12-17T08:58:50+00:00
 - **Dataset:** `data/eval/golden_dataset.json` (sha256 `d911c75591753317`)
 - **Jumlah pertanyaan:** 20 (18 berjawaban, 2 negatif)
 - **Top-k konteks:** 4
 - **Engine metrik:** `native`
 - **Catatan engine:** formula RAGAS deterministik (tanpa LLM judge); lihat bagian Metodologi.
-- **Backend:** dense `local-numpy`, sparse `bm25 (81 chunk)`, reranker `lexical`
+- **Backend:** dense `local-numpy`, sparse `bm25 (81 chunk)`, reranker `cross-encoder:BAAI/bge-reranker-base (fallback lexical)`
 
 ## 1. Perbandingan Utama
 
@@ -21,7 +21,7 @@
 | ERP: cakupan sitasi | 0.778 | 1.000 | 1.000 | ▲ +0.222 |
 | ERP: berhasil dijawab | 0.778 | 1.000 | 1.000 | ▲ +0.222 |
 | ERP: penolakan benar (negatif) | 1.000 | 1.000 | 1.000 | = +0.000 |
-| Latency p50 (ms) | 0.740 | 0.850 | 1.170 | ▲ +0.430 |
+| Latency p50 (ms) | 0.840 | 1.050 | 1.410 | ▲ +0.570 |
 
 B menyelesaikan 18/18 pertanyaan berjawaban; A menyelesaikan 14/18.
 
