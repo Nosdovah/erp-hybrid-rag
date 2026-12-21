@@ -21,11 +21,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from src.api.audit import write_audit
 from src.api.deps import build_state
+from src.api.landing import LANDING_HTML
+from src.api.simulation import SIMULATION_HTML
 from src.api.routes import router
 from src.config import get_settings
 
@@ -152,7 +154,11 @@ def create_app() -> FastAPI:
 
     @app.get("/", include_in_schema=False)
     def root():
-        return {"service": "erp-hybrid-rag", "docs": "/docs", "health": "/api/v1/health"}
+        return HTMLResponse(LANDING_HTML)
+
+    @app.get("/simulation", include_in_schema=False)
+    def simulation():
+        return HTMLResponse(SIMULATION_HTML)
 
     return app
 

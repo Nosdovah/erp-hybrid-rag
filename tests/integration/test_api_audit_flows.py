@@ -17,8 +17,8 @@ from __future__ import annotations
 import os
 
 # CI tidak boleh menyentuh API berbayar: paksa jalur offline sebelum app dibangun.
-os.environ.pop("OPENAI_API_KEY", None)
-os.environ.pop("PINECONE_API_KEY", None)
+os.environ["OPENAI_API_KEY"] = ""
+os.environ["PINECONE_API_KEY"] = ""
 os.environ["RERANKER_MODEL"] = "lexical"
 
 import pytest

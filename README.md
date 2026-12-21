@@ -8,6 +8,20 @@ menjawab.
 Rilis internal **v1.0.0** — 12 Desember 2026 — 145 tes otomatis lulus, benchmark
 komparatif tersedia, dan seluruh dokumentasi SDLC lengkap.
 
+## Live Demo (Vercel)
+
+- Landing / demo: <https://erp-hybrid-rag.vercel.app>
+- **Workflow Simulator (live)**: <https://erp-hybrid-rag.vercel.app/simulation>
+- API Docs: <https://erp-hybrid-rag.vercel.app/docs>
+
+Simulator memanggil `POST /api/v1/query` secara langsung dan menampilkan alur
+input → hybrid retrieval → rerank → grounding gate → output beserta metrik
+aktual (kandidat dense/BM25, skor rerank, confidence, sitasi, dan penolakan).
+
+![Workflow Simulator — pertanyaan SKU](docs/assets/sim-workflow.png)
+
+![Workflow Simulator — penolakan harga marketplace](docs/assets/sim-refusal.png)
+
 ---
 
 ## 1. Masalah yang Diselesaikan
