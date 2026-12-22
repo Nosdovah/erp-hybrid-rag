@@ -1,6 +1,6 @@
 """Halaman simulasi alur kerja ERP Hybrid RAG (live, memanggil API nyata)."""
 
-SIMULATION_HTML = """<!doctype html>
+SIMULATION_HTML = r"""<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -92,8 +92,68 @@ SIMULATION_HTML = """<!doctype html>
   .metric { background:#0a1527; border:1px solid #1e334f; border-radius:12px; padding:12px; }
   .metric b { display:block; font-size:1.05rem; color:var(--text); }
   .metric span { font-size:.7rem; color:var(--muted); }
-  @media (max-width:1080px) { .grid { grid-template-columns:1fr 1.2fr; } .col.output { grid-column:1 / -1; } }
-  @media (max-width:760px) { .grid { grid-template-columns:1fr; } .metrics { grid-template-columns:repeat(2,1fr); } .top-inner { align-items:flex-start; } .navlinks { display:none; } }
+  .code-section { margin-top:38px; padding-top:26px; border-top:1px solid var(--line); scroll-margin-top:78px; }
+  .code-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+  .code-kicker { color:var(--accent); font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px; }
+  .code-heading h2 { margin:0 0 6px; font-size:clamp(1.35rem,2.4vw,2rem); letter-spacing:-.025em; }
+  .code-heading p { margin:0; color:var(--muted); max-width:790px; font-size:.86rem; }
+  .code-live { display:inline-flex; align-items:center; gap:7px; border:1px solid #1d4d6b; background:#071e30; color:#7dd3fc; border-radius:999px; padding:6px 11px; font-size:.72rem; white-space:nowrap; }
+  .flow-summary { margin:12px 0 16px; padding:9px 12px; border:1px solid #1c334d; background:#071322; border-radius:10px; color:#9fc3e4; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.7rem; white-space:nowrap; overflow-x:auto; }
+  .code-grid { display:grid; grid-template-columns:270px minmax(0,1fr); gap:16px; align-items:start; }
+  .flow-nav { background:linear-gradient(180deg, rgba(13,23,42,.96), rgba(9,17,32,.96)); border:1px solid var(--line); border-radius:18px; padding:14px; position:sticky; top:76px; }
+  .flow-nav-head { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; margin:2px 4px 10px; }
+  .flow-nav-head b { color:var(--accent); font-variant-numeric:tabular-nums; }
+  .flow-list { display:flex; flex-direction:column; gap:5px; }
+  .flow-node { width:100%; display:flex; align-items:center; gap:9px; text-align:left; cursor:pointer; border:1px solid transparent; background:transparent; color:var(--muted); border-radius:10px; padding:8px 8px; font:inherit; }
+  .flow-node:hover { background:#0b1a2e; color:var(--text); }
+  .flow-node.active { background:#0c2238; border-color:#25618a; color:var(--text); box-shadow:inset 3px 0 0 var(--accent); }
+  .flow-node .fnum { width:22px; height:22px; flex:none; border-radius:7px; display:grid; place-items:center; background:#071526; border:1px solid #223b58; font-size:.66rem; font-weight:800; color:#7e9bbd; }
+  .flow-node.active .fnum { color:#e0f2fe; border-color:var(--accent); background:#0c4a6e; }
+  .flow-node .fmeta { min-width:0; }
+  .flow-node .ftitle { display:block; font-size:.78rem; font-weight:650; color:inherit; }
+  .flow-node .ffile { display:block; font-size:.65rem; color:#7892b2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .flow-node .fphase { margin-left:auto; font-size:.56rem; letter-spacing:.05em; color:#5f7b9e; flex:none; }
+  .flow-nav-actions { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:12px; }
+  .flow-btn { cursor:pointer; border:1px solid #263b5b; background:#0b1a2e; color:#bcd0ea; border-radius:9px; padding:8px 7px; font:inherit; font-size:.72rem; }
+  .flow-btn:hover:not(:disabled) { border-color:var(--accent); color:var(--text); }
+  .flow-btn:disabled { opacity:.35; cursor:default; }
+  .flow-tour { width:100%; margin-top:7px; border-color:#1e5a7d; color:#bae6fd; background:#082033; }
+  .flow-tour.running { border-color:#f59e0b; color:#fde68a; background:#2a1c05; }
+  .flow-hint { margin:10px 4px 0; color:#6d87a8; font-size:.68rem; line-height:1.45; }
+  .code-card { background:linear-gradient(180deg, rgba(13,23,42,.96), rgba(9,17,32,.96)); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 18px 55px rgba(0,0,0,.28); min-width:0; }
+  .code-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .code-phase { display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-size:.66rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:5px; }
+  .code-card h3 { margin:0 0 3px; font-size:1.08rem; letter-spacing:-.01em; }
+  .code-sub { color:var(--muted); font-size:.79rem; }
+  .code-actions { display:flex; gap:7px; flex-wrap:wrap; }
+  .code-actions a, .code-actions button { cursor:pointer; border:1px solid #2a4464; background:#0a1a2c; color:#bcd0ea; border-radius:9px; padding:7px 10px; font:inherit; font-size:.72rem; text-decoration:none; }
+  .code-actions a:hover, .code-actions button:hover { border-color:var(--accent); color:var(--text); text-decoration:none; }
+  .copy-hint { color:var(--ok); font-size:.7rem; align-self:center; }
+  .code-desc { margin:14px 0 13px; color:#c7d9ee; font-size:.84rem; }
+  .io-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:14px; }
+  .io-box { border:1px solid #1e3552; background:#081422; border-radius:10px; padding:9px 10px; min-width:0; }
+  .io-box .io-label { display:block; color:#6f8daf; font-size:.62rem; font-weight:800; letter-spacing:.1em; margin-bottom:4px; }
+  .io-box p { margin:0; color:#c1d7ef; font-size:.75rem; }
+  .code-panel { border:1px solid #1c324d; border-radius:12px; overflow:hidden; background:#050d19; }
+  .code-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 11px; background:#081524; border-bottom:1px solid #1c324d; font-size:.7rem; color:#8fa6c6; }
+  .code-bar .file { color:#d6e7fa; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .code-bar .sym { color:#7dd3fc; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .code-bar .lines { margin-left:auto; color:#6e88a8; font-family:ui-monospace,monospace; }
+  .code-body { max-height:470px; overflow:auto; padding:8px 0 10px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.72rem; line-height:1.55; tab-size:2; }
+  .code-line { display:flex; min-width:max-content; }
+  .code-line .ln { width:44px; flex:none; text-align:right; padding-right:12px; color:#405a78; user-select:none; }
+  .code-line .lc { white-space:pre; color:#c3d7ed; padding-right:16px; }
+  .tok-kw { color:#c4b5fd; } .tok-str { color:#86efac; } .tok-com { color:#64748b; font-style:italic; } .tok-num { color:#fbbf24; } .tok-def { color:#38bdf8; }
+  .code-foot { display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-top:12px; }
+  .key-points { flex:1 1 300px; margin:0; padding:10px 12px 10px 29px; border:1px dashed #233b57; border-radius:10px; color:var(--muted); font-size:.77rem; }
+  .key-points li { margin:4px 0; }
+  .related { display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .related span { color:#6e88a8; font-size:.7rem; }
+  .rel-btn { cursor:pointer; border:1px solid #1f4c6d; background:#082033; color:#bae6fd; border-radius:999px; padding:6px 10px; font:inherit; font-size:.71rem; }
+  .rel-btn:hover { border-color:var(--accent); color:#fff; }
+  .code-error { color:var(--bad); font-size:.8rem; padding:12px; }
+  @media (max-width:1080px) { .grid { grid-template-columns:1fr 1.2fr; } .col.output { grid-column:1 / -1; } .code-grid { grid-template-columns:235px minmax(0,1fr); } }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } .metrics { grid-template-columns:repeat(2,1fr); } .top-inner { align-items:flex-start; } .navlinks { display:none; } .code-grid { grid-template-columns:1fr; } .flow-nav { position:static; } .io-grid { grid-template-columns:1fr; } .flow-nav-actions { grid-template-columns:1fr 1fr; } .code-card { padding:14px; } }
 </style>
 </head>
 <body>
@@ -171,6 +231,66 @@ SIMULATION_HTML = """<!doctype html>
       </div>
     </div>
   </div>
+
+  <section class="code-section" id="code-flow">
+    <div class="code-heading">
+      <div>
+        <div class="code-kicker">02 · Code Documentation</div>
+        <h2>Code Flow Explorer</h2>
+        <p>Peta eksekusi end-to-end di balik simulator. Setiap node menampilkan source code aktual dari repo, file dan rentang barisnya, input/output, serta alasan desainnya. Klik node atau jalankan tur otomatis untuk memahami alur sistem.</p>
+      </div>
+      <span class="code-live">● live source via AST</span>
+    </div>
+    <div class="flow-summary" id="flowSummary">Memuat ringkasan alur…</div>
+
+    <div class="code-grid">
+      <aside class="flow-nav" aria-label="Execution flow">
+        <div class="flow-nav-head"><span>Execution path</span><b id="flowProgress">— / —</b></div>
+        <div class="flow-list" id="flowList">
+          <div class="flow-hint">Memuat peta kode…</div>
+        </div>
+        <div class="flow-nav-actions">
+          <button class="flow-btn" id="flowPrev" type="button" disabled>← Sebelumnya</button>
+          <button class="flow-btn" id="flowNext" type="button" disabled>Berikutnya →</button>
+        </div>
+        <button class="flow-btn flow-tour" id="flowTour" type="button" disabled>▶ Tur otomatis</button>
+        <div class="flow-hint">Kode dan nomor baris diambil dari file <code>src/</code> yang sedang berjalan; tidak ada snippet yang diketik ulang.</div>
+      </aside>
+
+      <div class="code-card">
+        <div class="code-error" id="codeError" hidden></div>
+        <div id="codeContent" hidden>
+          <div class="code-card-top">
+            <div>
+              <div class="code-phase" id="codePhase">—</div>
+              <h3 id="codeTitle">—</h3>
+              <div class="code-sub" id="codeSub">—</div>
+            </div>
+            <div class="code-actions">
+              <button id="copyBtn" type="button">Copy kode</button>
+              <span class="copy-hint" id="copiedHint"></span>
+              <a id="githubLink" href="#" target="_blank" rel="noopener">Lihat di GitHub ↗</a>
+            </div>
+          </div>
+          <p class="code-desc" id="codeDesc"></p>
+          <div class="io-grid">
+            <div class="io-box"><span class="io-label">INPUT</span><p id="flowInput"></p></div>
+            <div class="io-box"><span class="io-label">OUTPUT</span><p id="flowOutput"></p></div>
+          </div>
+          <div class="code-panel">
+            <div class="code-bar">
+              <span class="file" id="codeFile"></span>
+              <span class="sym" id="codeSymbol"></span>
+              <span class="lines" id="codeLines"></span>
+            </div>
+            <div class="code-body" id="codeBody"></div>
+          </div>
+          <div class="related" id="relatedBox"></div>
+          <ul class="key-points" id="keyPoints"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 <script>
 const PRESETS = {
@@ -320,6 +440,157 @@ $('#question').addEventListener('input', () => {
 });
 $('#runBtn').addEventListener('click', run);
 window.addEventListener('load', () => { autoTimer = setTimeout(run, 650); });
+
+// ---- Code Flow Explorer ---------------------------------------------------
+let flowNodes = [];
+let flowIndex = 0;
+let flowTourTimer = null;
+let flowTourRunning = false;
+const PY_RE = /(["']{3}).*?\1|#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:def|class)\s+[A-Za-z_]\w*|\b(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b|\b\d+(?:\.\d+)?\b/g;
+
+function highlightLine(line) {
+  if (/^\s*["']{3}/.test(line)) return '<span class="tok-str">' + esc(line) + '</span>';
+  let out = '', last = 0, m;
+  PY_RE.lastIndex = 0;
+  while ((m = PY_RE.exec(line)) !== null) {
+    out += esc(line.slice(last, m.index));
+    const t = m[0];
+    let cls = 'kw';
+    if (t.startsWith('#')) cls = 'com';
+    else if (/^["']/.test(t)) cls = 'str';
+    else if (/^\d/.test(t)) cls = 'num';
+    const dm = t.match(/^(def|class)\s+([A-Za-z_]\w*)$/);
+    if (dm) out += '<span class="tok-kw">' + esc(dm[1]) + '</span> <span class="tok-def">' + esc(dm[2]) + '</span>';
+    else out += '<span class="tok-' + cls + '">' + esc(t) + '</span>';
+    last = m.index + t.length;
+  }
+  out += esc(line.slice(last));
+  return out || ' ';
+}
+
+function renderFlowList() {
+  $('#flowList').innerHTML = flowNodes.map((n, i) =>
+    '<button class="flow-node" type="button" data-index="' + i + '" data-id="' + esc(n.id) + '" title="' + esc(n.file + ' · ' + n.symbol) + '">' +
+      '<span class="fnum">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="fmeta"><span class="ftitle">' + esc(n.title) + '</span>' +
+      '<span class="ffile">' + esc(n.file) + ' · ' + esc(n.symbol) + '</span></span>' +
+      '<span class="fphase">' + esc(n.phase) + '</span>' +
+    '</button>'
+  ).join('');
+}
+
+function stopFlowTour() {
+  if (flowTourTimer) { clearInterval(flowTourTimer); flowTourTimer = null; }
+  flowTourRunning = false;
+  const btn = $('#flowTour');
+  if (btn) { btn.classList.remove('running'); btn.textContent = '▶ Tur otomatis'; }
+}
+
+function selectFlow(index, fromTour) {
+  if (!flowNodes.length) return;
+  if (!fromTour) stopFlowTour();
+  flowIndex = Math.max(0, Math.min(flowNodes.length - 1, index));
+  const n = flowNodes[flowIndex];
+  document.querySelectorAll('.flow-node').forEach((el, i) => el.classList.toggle('active', i === flowIndex));
+  $('#flowProgress').textContent = String(flowIndex + 1).padStart(2, '0') + ' / ' + String(flowNodes.length).padStart(2, '0');
+  $('#flowPrev').disabled = flowIndex === 0;
+  $('#flowNext').disabled = flowIndex === flowNodes.length - 1;
+  $('#codePhase').textContent = n.phase + ' · NODE ' + String(flowIndex + 1).padStart(2, '0');
+  $('#codeTitle').textContent = n.title;
+  $('#codeSub').textContent = n.subtitle || '';
+  $('#codeDesc').textContent = n.description || '';
+  $('#flowInput').textContent = n.input || '';
+  $('#flowOutput').textContent = n.output || '';
+  $('#codeFile').textContent = n.file;
+  $('#codeSymbol').textContent = n.symbol;
+  $('#codeLines').textContent = 'L' + n.start_line + '–L' + n.end_line + ' · ' + n.line_count + ' baris';
+  const link = $('#githubLink');
+  if (n.github_url) { link.href = n.github_url; link.hidden = false; }
+  else { link.hidden = true; }
+  $('#copiedHint').textContent = '';
+  $('#codeBody').innerHTML = (n.code || '').split('\n').map((line, idx) =>
+    '<div class="code-line"><span class="ln">' + (n.start_line + idx) + '</span><span class="lc">' + highlightLine(line) + '</span></div>'
+  ).join('');
+  $('#keyPoints').innerHTML = (n.points || []).map(p => '<li>' + esc(p) + '</li>').join('');
+  const rel = n.related || [];
+  $('#relatedBox').innerHTML = rel.length
+    ? '<span>Lompat ke node terkait:</span>' + rel.map(r => '<button class="rel-btn" type="button" data-id="' + esc(r.id) + '">' + esc(r.label) + ' →</button>').join('')
+    : '';
+}
+
+function toggleFlowTour() {
+  if (flowTourRunning) { stopFlowTour(); return; }
+  if (!flowNodes.length) return;
+  stopFlowTour();
+  flowTourRunning = true;
+  const btn = $('#flowTour');
+  btn.classList.add('running');
+  btn.textContent = '■ Stop tur';
+  $('#code-flow').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  let cursor = flowIndex >= flowNodes.length - 1 ? 0 : flowIndex + 1;
+  selectFlow(cursor, true);
+  flowTourTimer = setInterval(() => {
+    cursor += 1;
+    if (cursor >= flowNodes.length) { stopFlowTour(); return; }
+    selectFlow(cursor, true);
+  }, 2600);
+}
+
+async function copyFlowCode() {
+  if (!flowNodes.length) return;
+  const code = flowNodes[flowIndex].code || '';
+  const hint = $('#copiedHint');
+  try {
+    await navigator.clipboard.writeText(code);
+    hint.textContent = 'Tersalin ✓';
+  } catch (err) {
+    const ta = document.createElement('textarea');
+    ta.value = code; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); hint.textContent = 'Tersalin ✓'; }
+    catch (e2) { hint.textContent = 'Copy gagal'; }
+    ta.remove();
+  }
+  setTimeout(() => { if (hint) hint.textContent = ''; }, 1600);
+}
+
+async function loadCodeFlow() {
+  try {
+    const res = await fetch('/api/v1/code-flow');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    flowNodes = data.nodes || [];
+    if (!flowNodes.length) throw new Error('code flow kosong');
+    $('#flowSummary').textContent = data.flow || '';
+    renderFlowList();
+    $('#flowPrev').disabled = false;
+    $('#flowNext').disabled = false;
+    $('#flowTour').disabled = false;
+    $('#codeError').hidden = true;
+    $('#codeContent').hidden = false;
+    selectFlow(0, false);
+  } catch (err) {
+    const box = $('#codeError');
+    box.hidden = false;
+    box.textContent = 'Gagal memuat Code Flow Explorer: ' + (err && err.message ? err.message : String(err));
+  }
+}
+
+$('#flowList').addEventListener('click', e => {
+  const btn = e.target.closest('.flow-node');
+  if (!btn) return;
+  selectFlow(Number(btn.dataset.index), false);
+});
+$('#flowPrev').addEventListener('click', () => selectFlow(flowIndex - 1, false));
+$('#flowNext').addEventListener('click', () => selectFlow(flowIndex + 1, false));
+$('#flowTour').addEventListener('click', toggleFlowTour);
+$('#copyBtn').addEventListener('click', copyFlowCode);
+$('#relatedBox').addEventListener('click', e => {
+  const btn = e.target.closest('.rel-btn');
+  if (!btn) return;
+  const idx = flowNodes.findIndex(n => n.id === btn.dataset.id);
+  if (idx >= 0) selectFlow(idx, false);
+});
+loadCodeFlow();
 </script>
 </body>
 </html>"""

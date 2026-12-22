@@ -12,15 +12,24 @@ komparatif tersedia, dan seluruh dokumentasi SDLC lengkap.
 
 - Landing / demo: <https://erp-hybrid-rag.vercel.app>
 - **Workflow Simulator (live)**: <https://erp-hybrid-rag.vercel.app/simulation>
+- **Code Flow Explorer (interactive)**: <https://erp-hybrid-rag.vercel.app/simulation#code-flow>
 - API Docs: <https://erp-hybrid-rag.vercel.app/docs>
 
 Simulator memanggil `POST /api/v1/query` secara langsung dan menampilkan alur
 input → hybrid retrieval → rerank → grounding gate → output beserta metrik
 aktual (kandidat dense/BM25, skor rerank, confidence, sitasi, dan penolakan).
 
+Di bagian bawah halaman yang sama, **Code Flow Explorer** menampilkan peta
+eksekusi interaktif: tujuh node (index build, request contract, route handler,
+hybrid retrieval, grounding gate, audit, evaluation), source code aktual yang
+dibaca dari repo via AST beserta nomor baris, kontrak input/output, tautan ke
+GitHub, dan tombol tur otomatis untuk membaca alur end-to-end.
+
 ![Workflow Simulator — pertanyaan SKU](docs/assets/sim-workflow.png)
 
 ![Workflow Simulator — penolakan harga marketplace](docs/assets/sim-refusal.png)
+
+![Code Flow Explorer — Hybrid Retrieval](docs/assets/sim-code-flow.png)
 
 ---
 

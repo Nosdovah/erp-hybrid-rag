@@ -21,6 +21,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from src.api.audit import preview, write_audit
+from src.api.code_flow import build_code_flow
 from src.api.deps import benchmark_path, build_state, get_state, reset_state
 from src.api.schemas import (
     AuditQueryRequest,
@@ -68,6 +69,12 @@ def _citation_items(result) -> tuple[list[CitationItem], list[CitationItem]]:
 # --------------------------------------------------------------------------- #
 # Ops
 # --------------------------------------------------------------------------- #
+@router.get("/code-flow", tags=["docs"])
+def code_flow() -> dict:
+    """Code Flow Explorer: source aktual dari repo untuk halaman simulasi."""
+    return build_code_flow()
+
+
 @router.get("/health", response_model=HealthResponse, tags=["ops"])
 def health() -> HealthResponse:
     state = get_state()

@@ -75,6 +75,7 @@ LANDING_HTML = """<!doctype html>
   <h2>Link</h2>
   <div class="links">
     <a href="/simulation">Workflow Simulator</a>
+    <a href="/simulation#code-flow">Code Flow Explorer</a>
     <a href="/docs">Swagger / OpenAPI</a>
     <a href="https://github.com/Nosdovah/erp-hybrid-rag">GitHub</a>
     <a href="https://github.com/Nosdovah/erp-hybrid-rag/blob/main/README.md">README & benchmark</a>
